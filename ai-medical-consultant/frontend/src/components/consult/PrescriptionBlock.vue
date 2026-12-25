@@ -35,8 +35,8 @@
           <col class="col-action" />
           <col class="col-name" />
           <col class="col-pathology" />
-          <col class="col-main-symptoms" />
-          <col class="col-basis" />
+          <col v-if="showSymptomsBasis" class="col-main-symptoms" />
+          <col v-if="showSymptomsBasis" class="col-basis" />
           <col class="col-unit" />
           <col class="col-portions" />
           <col class="col-final" />
@@ -47,8 +47,8 @@
             <th class="col-action" aria-label="删除" />
             <th class="col-name">方剂名</th>
             <th class="col-pathology">病理</th>
-            <th class="col-main-symptoms">主要症状</th>
-            <th class="col-basis">用方依据</th>
+            <th v-if="showSymptomsBasis" class="col-main-symptoms">主要症状</th>
+            <th v-if="showSymptomsBasis" class="col-basis">用方依据</th>
             <th class="num">单方量</th>
             <th class="num">份数</th>
             <th class="num">最终用量</th>
@@ -57,7 +57,7 @@
         </thead>
         <tbody>
           <tr v-if="!modelValue.rows.length" class="formula-empty-row">
-            <td colspan="8">暂未添加方剂，点击「+ 添加方剂」开始录入</td>
+            <td :colspan="emptyColspan">暂未添加方剂，点击「+ 添加方剂」开始录入</td>
           </tr>
           <tr
             v-for="(row, index) in modelValue.rows"
@@ -96,7 +96,7 @@
                 <PathologyTag v-for="tag in rowMeta(row).pathology" :key="tag" :label="tag" />
               </span>
             </td>
-            <td class="col-main-symptoms">
+            <td v-if="showSymptomsBasis" class="col-main-symptoms">
               <span
                 class="formula-main-symptoms-cell"
                 :title="rowMeta(row).mainSymptomsText || undefined"
@@ -104,7 +104,7 @@
                 {{ rowMeta(row).mainSymptomsText || '—' }}
               </span>
             </td>
-            <td class="col-basis">
+            <td v-if="showSymptomsBasis" class="col-basis">
               <el-input
                 v-model="row.basis"
                 class="basis-input"
@@ -207,8 +207,11 @@ const props = defineProps({
   },
   formulaIndex: { type: Map, default: () => new Map() },
   formulaNames: { type: Array, default: () => [] },
-  showImportPrevious: { type: Boolean, default: false }
+  showImportPrevious: { type: Boolean, default: false },
+  showSymptomsBasis: { type: Boolean, default: true }
 })
+
+const emptyColspan = computed(() => (props.showSymptomsBasis ? 8 : 6))
 
 const emit = defineEmits(['update:modelValue', 'import-previous'])
 

@@ -24,7 +24,12 @@ const routes = [
         meta: { admin: true }
       },
       { path: 'shanghan', name: 'shanghan', component: () => import('../views/Shanghan.vue') },
-      { path: 'shanghan-study', name: 'shanghanStudy', component: () => import('../views/ShanghanStudy.vue') }
+      { path: 'shanghan-study', name: 'shanghanStudy', component: () => import('../views/ShanghanStudy.vue') },
+      {
+        path: 'formula-calculator',
+        name: 'formulaCalculator',
+        component: () => import('../views/FormulaCalculator.vue')
+      }
     ]
   }
 ]
